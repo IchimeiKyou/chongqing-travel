@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>重庆三日 · 山城立体 + 江景夜景 | 逐时行程 · 预约清单</title>
+<style>
+:root{
+  --ink:#1a1f2b; --ink2:#3d4657; --ink3:#6b7488;
+  --paper:#f7f5f1; --card:#ffffff;
+  --gold:#b8863b; --gold-l:#e8d5b0;
+  --red:#a63b32; --teal:#2f6b6b; --blue:#35618e;
+  --line:#e3ded4;
+  --sh:0 1px 2px rgba(26,31,43,.05),0 8px 24px rgba(26,31,43,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--paper); color:var(--ink); line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:460px;display:flex;align-items:flex-end;overflow:hidden;background:#1a1f2b}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,31,43,.25) 0%,rgba(26,31,43,.55) 55%,rgba(26,31,43,.92) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:64px 0 48px;color:#fff}
+.kicker{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-l);border:1px solid rgba(232,213,176,.5);padding:5px 12px;border-radius:2px;margin-bottom:20px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;letter-spacing:.02em;line-height:1.15}
+.hero h1 em{font-style:normal;color:var(--gold-l)}
+.hero p{margin-top:16px;max-width:680px;font-size:16px;color:rgba(255,255,255,.82);line-height:1.85}
+.hero-meta{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18)}
+.hero-meta div span{display:block;font-size:11.5px;letter-spacing:.14em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.hero-meta div strong{font-size:19px;font-weight:700;color:#fff}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(247,245,241,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:0 0 auto;font-size:13px;color:var(--ink2);text-decoration:none;padding:6px 12px;border-radius:20px;white-space:nowrap;transition:.18s}
+.nav a:hover{background:#fff;color:var(--ink);box-shadow:var(--sh)}
+
+/* ---------- SECTION ---------- */
+section{padding:64px 0}
+section+section{border-top:1px solid var(--line)}
+.sec-head{margin-bottom:34px;max-width:760px}
+.sec-head .num{font-size:11.5px;letter-spacing:.24em;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:.01em;line-height:1.3}
+.sec-head p{margin-top:12px;font-size:15px;color:var(--ink2);line-height:1.85}
+.sec-head p strong{color:var(--red)}
+
+/* ---------- DAY CARDS（总览） ---------- */
+.day-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.day-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--sh);display:flex;flex-direction:column}
+.dc-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.dc-num{font-size:26px;font-weight:800;color:var(--gold-l);line-height:1;font-variant-numeric:tabular-nums}
+.dc-theme{font-size:12px;letter-spacing:.1em;color:var(--ink3);font-weight:600}
+.day-card h3{font-size:16px;font-weight:700;line-height:1.55;margin-bottom:10px}
+.day-card p{font-size:13.5px;color:var(--ink2);line-height:1.8;flex:1}
+.day-card p strong{color:var(--red)}
+.dc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:11.5px;color:var(--ink2);background:#f0eee9;border-radius:20px;padding:3px 10px}
+.tag-red{color:#fff;background:var(--red)}
+.tag-blue{color:var(--blue);background:#e8eef6}
+.dc-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink3)}
+.dc-foot strong{color:var(--ink)}
+
+/* ---------- DAY HERO ---------- */
+.day-hero{position:relative;border-radius:12px;overflow:hidden;box-shadow:var(--sh);margin-bottom:34px;background:#1a1f2b}
+.day-hero img{width:100%;height:320px;object-fit:cover;display:block}
+.day-hero-cap{position:absolute;left:0;right:0;bottom:0;padding:44px 24px 20px;color:#fff;background:linear-gradient(180deg,rgba(26,31,43,0) 0%,rgba(26,31,43,.72) 45%,rgba(26,31,43,.94) 100%)}
+.day-hero-cap span{display:inline-block;font-size:11.5px;letter-spacing:.16em;color:var(--gold-l);border:1px solid rgba(232,213,176,.55);padding:3px 10px;border-radius:2px;margin-bottom:10px}
+.day-hero-cap p{font-size:13.5px;color:rgba(255,255,255,.86);line-height:1.7;max-width:760px}
+
+/* ---------- TIMELINE ---------- */
+.timeline{position:relative;margin-bottom:8px}
+.tl-item{display:grid;grid-template-columns:96px 1fr;gap:0;position:relative}
+.tl-time{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;color:var(--ink);padding:22px 18px 22px 0;text-align:right;line-height:1.3}
+.tl-time small{display:block;font-size:11px;color:var(--ink3);font-weight:500;margin-top:2px}
+.tl-body{position:relative;padding:20px 0 22px 30px;border-left:2px solid var(--line)}
+.tl-item:last-child .tl-body{border-left-color:transparent}
+.tl-body::before{content:"";position:absolute;left:-7px;top:28px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.tl-item.hl .tl-body::before{border-color:var(--red);box-shadow:0 0 0 4px rgba(166,59,50,.12)}
+.tl-body h4{font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tl-tag{font-size:11px;font-weight:600;color:var(--ink3);background:#f0eee9;border-radius:3px;padding:2px 8px;letter-spacing:.04em}
+.tl-tag.must{color:#fff;background:var(--red)}
+.tl-tag.opt{color:var(--teal);background:#e6f0ef}
+.tl-tag.tag-blue{color:var(--blue);background:#e8eef6}
+.tl-body p{font-size:14.5px;color:var(--ink2);margin-top:10px;line-height:1.85}
+.tl-body p+p{margin-top:9px}
+.tl-tip{margin-top:14px!important;font-size:13.5px!important;background:#fbf8f1;border-left:3px solid var(--gold-l);padding:11px 15px;border-radius:0 4px 4px 0;color:var(--ink2)!important;line-height:1.75}
+.tl-tip b{color:var(--red)}
+
+/* ---------- 通用网格 / 卡片 ---------- */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--sh)}
+.card h5{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card p,.card li{font-size:14px;color:var(--ink2)}
+.card ul{padding-left:18px;margin-top:6px}
+.card li{margin-bottom:5px}
+/* ---------- 组图 ---------- */
+figure{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--sh);margin:0}
+figure img{width:100%;height:200px;object-fit:cover;display:block}
+figcaption{padding:11px 14px;font-size:12.5px;color:var(--ink3);line-height:1.55}
+figcaption b{color:var(--ink);font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:30px}
+.gallery figure img{height:220px}
+.gallery-head{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 -4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.gallery-head h4{font-size:15px;font-weight:800;color:var(--ink)}
+.gallery-head span{font-size:11.5px;color:var(--ink3);letter-spacing:.08em}
+.gallery-head .gh-tag{font-size:10.5px;font-weight:700;color:var(--teal);background:#e6f0ef;border-radius:20px;padding:2px 9px}
+.cap-t{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.cap-c{display:block;font-size:12px;color:var(--ink3);line-height:1.6}
+.cap-c b{color:var(--red);font-weight:700}
+/* ---------- 预约清单表 ---------- */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--sh)}
+.bk-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:820px}
+.bk-table th{background:#f2efe8;color:var(--ink);font-weight:700;font-size:12.5px;letter-spacing:.04em;text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bk-table td{padding:13px 14px;border-bottom:1px solid var(--line);color:var(--ink2);line-height:1.7;vertical-align:top}
+.bk-table tr:last-child td{border-bottom:none}
+.bk-table .sm{font-size:11.5px;color:var(--ink3)}
+.bk-table .row-hot td{background:#fdf6f4}
+.bk-table strong{color:var(--ink)}
+.bk-note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:18px 20px;margin-top:18px}
+.bk-note h4{font-size:14.5px;font-weight:700;margin-bottom:8px}
+.bk-note p{font-size:13.5px;color:var(--ink2);line-height:1.8}
+.bk-note p b,.bk-note p strong{color:var(--red)}
+/* ---------- 备选项 ---------- */
+.opt-group{margin-bottom:34px}
+.opt-group-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.og-letter{flex:0 0 auto;width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--gold-l);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+.opt-group-head h3{font-size:17px;font-weight:800;line-height:1.4}
+.opt-group-head p{font-size:13px;color:var(--ink3);margin-top:3px}
+.opt-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.opt{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:18px 20px;box-shadow:var(--sh);display:flex;flex-direction:column}
+.opt.opt-default{border-left-color:var(--teal);background:#fcfdfc}
+.opt.opt-off{opacity:.66;border-left-color:var(--ink3)}
+.opt-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.opt-id{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--ink3)}
+.opt-badge{font-size:10.5px;font-weight:700;color:#fff;background:var(--teal);border-radius:3px;padding:2px 7px}
+.opt-badge.badge-off{background:var(--ink3)}
+.opt h4{font-size:15px;font-weight:700;margin-bottom:6px;line-height:1.5}
+.opt p{font-size:13.5px;color:var(--ink2);line-height:1.75;flex:1}
+.opt ul{padding-left:18px;margin-top:8px;font-size:13.5px;color:var(--ink2);line-height:1.75}
+.opt-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.opt-meta span{font-size:11.5px;color:var(--ink3);background:#f5f3ee;border-radius:3px;padding:2px 8px}
+.opt-meta-excl{margin-top:14px;padding-top:0;border-top:none}
+.opt-meta-excl span{background:transparent;padding:0;font-size:12px}
+/* ---------- 待拍板 ---------- */
+.decide-box{background:var(--ink);color:rgba(255,255,255,.8);border-radius:12px;padding:28px 30px;box-shadow:var(--sh);margin-top:30px}
+.decide-box h3{font-size:18px;font-weight:800;color:#fff;margin-bottom:14px}
+.decide-box ol{padding-left:20px;font-size:13.5px;line-height:1.9}
+.decide-box li{margin-bottom:6px}
+.decide-box li strong{color:var(--gold-l)}
+.decide-tip{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);font-size:13px;color:rgba(255,255,255,.66);line-height:1.8}
+.decide-tip strong{color:var(--gold-l)}
+/* ---------- 住宿 / 美食 ---------- */
+.stay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.stay-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--sh);position:relative}
+.stay-card.stay-best{border-color:var(--gold);box-shadow:0 0 0 2px rgba(184,134,59,.14),var(--sh)}
+.stay-badge{position:absolute;top:-10px;right:16px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px}
+.stay-card h3{font-size:17px;font-weight:800}
+.stay-sub{font-size:12px;color:var(--ink3);letter-spacing:.06em;margin-bottom:10px}
+.stay-card p{font-size:13.5px;color:var(--ink2);line-height:1.8}
+.stay-meta{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3)}
+.food-block{margin-top:38px}
+.food-title{font-size:19px;font-weight:800;margin-bottom:10px;padding-bottom:10px;border-bottom:2px solid var(--gold-l)}
+.food-lead{font-size:13px;color:var(--ink3);line-height:1.8;margin-bottom:16px}
+.heat{display:inline-block;margin-left:8px;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:20px;vertical-align:2px;letter-spacing:.04em}
+.heat-hot{background:#fbe9e6;color:var(--red)}
+.heat-mid{background:#fbf1e0;color:#9a6a1e}
+.heat-none{background:#e6f0ef;color:var(--teal)}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.food-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--sh)}
+.food-item h4{font-size:14.5px;font-weight:700;margin-bottom:6px}
+.food-item p{font-size:13px;color:var(--ink2);line-height:1.75}
+.food-item .fi-where{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--teal);background:#eef4f3;border-radius:3px;padding:2px 8px}
+/* ---------- XHS 实测 ---------- */
+.xhs-intro{display:flex;gap:14px;background:#fff8f6;border:1px solid #f0d8d2;border-left:4px solid var(--red);border-radius:8px;padding:18px 20px;margin-bottom:26px;font-size:13.5px;color:var(--ink2);line-height:1.85}
+.xhs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.xhs-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;box-shadow:var(--sh);position:relative}
+.xhs-card.xc-warn{border-color:#e8c9c4}
+.xhs-card.xc-good{border-color:#cfe0d8}
+.xc-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.xc-badge{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--ink3)}
+.xc-warn .xc-badge{background:var(--red)}
+.xc-good .xc-badge{background:var(--teal)}
+.xhs-card h4{font-size:15px;font-weight:800;line-height:1.4}
+.xhs-card ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.xhs-card li{font-size:13px;color:var(--ink2);line-height:1.75;padding-left:14px;position:relative}
+.xhs-card li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.xhs-card li b{color:var(--ink)}
+.xc-src{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3);line-height:1.7}
+.xc-src a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(47,107,107,.3)}
+.xc-src a:hover{border-bottom-color:var(--teal)}
+.xhs-verdict{margin-top:26px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--sh)}
+.xhs-verdict h3{font-size:16px;font-weight:800;margin-bottom:12px}
+.xhs-verdict ol{list-style:none;counter-reset:vd;display:flex;flex-direction:column;gap:10px}
+.xhs-verdict li{counter-increment:vd;font-size:13.5px;color:var(--ink2);line-height:1.8;padding-left:30px;position:relative}
+.xhs-verdict li::before{content:counter(vd);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;background:var(--gold-l);color:var(--ink);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.layout-note{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:30px;box-shadow:var(--sh);font-size:13.5px;color:var(--ink2);line-height:1.85}
+.ln-icon{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--gold-l);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:800}
+.layout-note strong{color:var(--red)}
+/* ---------- 地图 ---------- */
+.map-shell{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+.map-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:#faf8f4}
+.map-bar .mb-label{font-size:11.5px;letter-spacing:.14em;color:var(--ink3);font-weight:700;text-transform:uppercase;margin-right:4px}
+.map-btn{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 13px;cursor:pointer;transition:.15s}
+.map-btn:hover{border-color:var(--gold);color:var(--ink)}
+.map-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.map-frame{position:relative;height:520px;background:#e9e6e0}
+.map-frame iframe{width:100%;height:100%;border:0;display:block}
+.map-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:16px}
+.map-legend .ml-item{display:flex;gap:10px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.map-legend .ml-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;margin-top:6px}
+.map-legend .ml-item b{color:var(--ink)}
+.map-legend .ml-item span{color:var(--ink3)}
+.map-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.map-tip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--sh);font-size:13px;color:var(--ink2);line-height:1.8}
+.map-tip h4{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.map-tip strong{color:var(--red)}
+.metro-line{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;border-radius:3px;padding:1px 7px;margin:0 2px;vertical-align:1px}
+.m1{background:#e60012}.m2{background:#007a3d}.m3{background:#0f4c9b}.m6{background:#e5007f}.m10{background:#00a0e9}
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:rgba(255,255,255,.62);padding:40px 0;font-size:13px;text-align:center}
+footer strong{color:#fff}
+footer p+p{margin-top:6px;font-size:12.5px}
+@media(max-width:640px){
+  section{padding:44px 0}
+  .tl-item{grid-template-columns:1fr}
+  .tl-time{text-align:left;padding:16px 0 0}
+  .tl-body{padding-left:22px;border-left:2px solid var(--line)}
+  .day-hero img{height:220px}
+  .day-hero-cap{padding:34px 16px 16px}
+  .day-hero-cap p{font-size:12.5px}
+  .decide-box{padding:22px 20px}
+  .map-frame{height:360px}
+}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>.cq-tip{font-size:11.5px!important;font-weight:700;padding:2px 6px!important;box-shadow:none!important}.cq-tip:before{display:none!important}.leaflet-container{background:#e9e6e0}</style>
+</head>
+<body><header class="hero">
+  <div class="hero-in wrap">
+    <span class="kicker">Chongqing · 3 Days · 2026</span>
+    <h1>重庆三日 · <em>山城立体</em> + 江景夜景</h1>
+    <p>三天走完渝中最核心的一条「立体城市」动线：<strong>解放碑—洪崖洞</strong>看两江夜景，<strong>李子坝—鹅岭二厂—长江索道</strong>看山城如何把楼修在坡上，第三天出城去<strong>磁器口</strong>与<strong>南山一棵树</strong>俯瞰两江交汇。全程地铁 + 索道 + 步行，不需要自驾。</p>
+    <div class="hero-meta">
+      <div><span>行程天数</span><strong>3 天</strong></div>
+      <div><span>必去景点</span><strong>12 处 + 8 项备选</strong></div>
+      <div><span>需预约</span><strong>3 处必抢</strong></div>
+      <div><span>人均门票</span><strong>约 180 元</strong></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#overview">总览</a>
+    <a href="#map">动线地图</a>
+    <a href="#day1">Day 1 · 解放碑洪崖洞</a>
+    <a href="#day2">Day 2 · 山城立体</a>
+    <a href="#day3">Day 3 · 磁器口 + 南山</a>
+    <a href="#booking">预约清单</a>
+    <a href="#options">全部备选项</a>
+    <a href="#stay">住宿美食</a>
+    <a href="#xhs">小红书实测</a>
+  </div>
+</nav>
+
+<!-- ============ 总览 ============ -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">OVERVIEW</div>
+      <h2>三天怎么走</h2>
+      <p>三个片区互不重叠，每天一个方向，地铁串联，<strong>不需要自驾</strong>。重庆的关键不是「看多少点」，而是「少爬坡、少折返」——本页动线按这个原则排。</p>
+    </div>
+    <div class="day-cards">
+      <article class="day-card">
+        <div class="dc-top">
+          <div class="dc-num">01</div>
+          <div class="dc-theme">中午抵渝 · 母城核心 + 夜景</div>
+        </div>
+        <h3>解放碑 → 十八梯 → 湖广会馆 → 来福士 → 洪崖洞</h3>
+        <p>中午落地<strong>江北国际机场 T3</strong>，<strong>地铁 10 号线 → 3 号线直达「临江门」</strong>（约 60 分钟），出站就是解放碑步行街。下午逛十八梯老街与湖广会馆，傍晚去来福士朝天门广场看两江交汇，天黑后沿嘉陵江走到<strong>洪崖洞</strong>看千与千寻式的吊脚楼夜景。全天基本平路，把爬坡留给第二天。</p>
+        <div class="dc-tags">
+          <span class="tag tag-red">洪崖洞</span>
+          <span class="tag tag-red">解放碑</span>
+          <span class="tag">十八梯</span>
+          <span class="tag">湖广会馆</span>
+          <span class="tag">来福士</span>
+        </div>
+        <div class="dc-foot">门票合计 <strong>25 元</strong> · 步行约 7 km · 半天 + 夜景</div>
+      </article>
+      <article class="day-card">
+        <div class="dc-top">
+          <div class="dc-num">02</div>
+          <div class="dc-theme">山城立体 · 体力日</div>
+        </div>
+        <h3>李子坝 → 鹅岭二厂 → 长江索道 → 南山一棵树</h3>
+        <p>全天在坡上。上午轻轨 2 号线到<strong>李子坝</strong>看列车穿楼，再步行上<strong>鹅岭二厂</strong>文创园（鹅岭公园顺路）；下午回渝中坐<strong>长江索道</strong>过江到南岸，晚上上<strong>南山一棵树</strong>俯瞰两江交汇全景。这一天上下坡最多，穿好走的鞋。</p>
+        <div class="dc-tags">
+          <span class="tag tag-red">李子坝</span>
+          <span class="tag tag-red">长江索道</span>
+          <span class="tag">鹅岭二厂</span>
+          <span class="tag">南山一棵树</span>
+        </div>
+        <div class="dc-foot">门票合计 <strong>50 元</strong> · 步行约 9 km · 全天</div>
+      </article>
+      <article class="day-card">
+        <div class="dc-top">
+          <div class="dc-num">03</div>
+          <div class="dc-theme">出城 · 古镇 + 收尾</div>
+        </div>
+        <h3>磁器口 → 白公馆渣滓洞 → 观音桥 → 返程</h3>
+        <p>上午轻轨 1 号线到<strong>磁器口</strong>古镇，逛完顺路上歌乐山看<strong>白公馆、渣滓洞</strong>（免费，需预约）；下午回城到<strong>观音桥</strong>吃最后一顿火锅、买伴手礼，<strong>16:30 前收工</strong>，坐 3 号线去<strong>江北国际机场</strong>赶飞机。</p>
+        <div class="dc-tags">
+          <span class="tag tag-red">磁器口</span>
+          <span class="tag">白公馆</span>
+          <span class="tag">渣滓洞</span>
+          <span class="tag">观音桥</span>
+        </div>
+        <div class="dc-foot">门票合计 <strong>免费</strong> · 步行约 6 km · 返程日</div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ============ 地图 ============ -->
+<section id="map">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">MAP · 动线全览</div>
+      <h2>三天动线地图 · 按天切换</h2>
+      <p>重庆的难点从来不是「去哪」，而是<strong>同一条直线距离要绕三层马路</strong>。下面这张图按天切换，标出每天的点位顺序、地铁换乘站和机场往返路径——<strong>先看地图再排时间</strong>，能省掉一半冤枉路。图上点位是示意位置，实际导航以高德/百度为准。</p>
+    </div>
+
+    <div class="map-shell">
+      <div class="map-bar">
+        <span class="mb-label">切换天数</span>
+        <button class="map-btn on" data-day="all">全部</button>
+        <button class="map-btn" data-day="d1">Day 1 · 母城</button>
+        <button class="map-btn" data-day="d2">Day 2 · 山城</button>
+        <button class="map-btn" data-day="d3">Day 3 · 出城</button>
+        <button class="map-btn" data-day="air">机场往返</button>
+      </div>
+      <div class="map-frame" id="mapFrame"></div>
+      <div class="map-legend">
+        <div class="ml-item"><span class="ml-dot" style="background:#a63b32"></span><div><b>Day 1 · 母城核心</b><br><span>机场 → 解放碑 → 十八梯 → 湖广会馆 → 来福士 → 洪崖洞</span></div></div>
+        <div class="ml-item"><span class="ml-dot" style="background:#2f6b6b"></span><div><b>Day 2 · 山城立体</b><br><span>李子坝 → 鹅岭二厂 → 长江索道 → 南山一棵树</span></div></div>
+        <div class="ml-item"><span class="ml-dot" style="background:#9a6a1e"></span><div><b>Day 3 · 出城返程</b><br><span>磁器口 → 白公馆 → 渣滓洞 → 观音桥 → 机场</span></div></div>
+        <div class="ml-item"><span class="ml-dot" style="background:#0f4c9b"></span><div><b>机场往返</b><br><span>江北国际机场 T3 ⇄ 渝中半岛，单程约 60 分钟</span></div></div>
+      </div>
+    </div>
+
+    <div class="map-tips">
+      <div class="map-tip">
+        <h4>机场怎么进城</h4>
+        <p><strong>地铁首选</strong>：T3 航站楼站上 <span class="metro-line m10">10 号线</span> → 红土地换 <span class="metro-line m6">6 号线</span> → 小什字换 <span class="metro-line m1">1 号线</span> 到「较场口」，或直接 <span class="metro-line m10">10 号线</span> → 重庆北站南广场换 <span class="metro-line m3">3 号线</span> 到「临江门」。<strong>全程约 60 分钟、7 元</strong>。</p>
+        <p><strong>打车</strong>：约 40–50 分钟、60–80 元，行李多或晚到直接打车。</p>
+      </div>
+      <div class="map-tip">
+        <h4>三天之间的换乘锚点</h4>
+        <p>把<strong>「较场口」「小什字」「临江门」</strong>记成三个锚点：Day 1 全在这三个站之间步行；Day 2 从临江门上 <span class="metro-line m2">2 号线</span>；Day 3 从较场口上 <span class="metro-line m1">1 号线</span>。酒店订在这三个站 800 米内，三天都不用拖箱子换乘。</p>
+      </div>
+      <div class="map-tip">
+        <h4>山城导航避坑</h4>
+        <p><strong>直线距离没有意义</strong>：李子坝到鹅岭二厂地图 800 米，实际落差 60 米、要绕三层马路。<strong>看导航先看「步行爬升」</strong>，超过 40 米就当爬山算时间。索道、扶梯（两路口大扶梯、凯旋路电梯）都是合法交通工具，别硬走。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var CQ = {lat:29.5630, lon:106.5516};
+  var P = {
+    air:   {n:"江北国际机场 T3", lat:29.7192, lon:106.6417},
+    jfb:   {n:"解放碑",         lat:29.5570, lon:106.5770},
+    sbt:   {n:"十八梯",         lat:29.5525, lon:106.5745},
+    hgh:   {n:"湖广会馆",       lat:29.5568, lon:106.5860},
+    lfs:   {n:"来福士·朝天门",  lat:29.5665, lon:106.5875},
+    hyd:   {n:"洪崖洞",         lat:29.5625, lon:106.5795},
+    lzb:   {n:"李子坝",         lat:29.5545, lon:106.5305},
+    el2:   {n:"鹅岭二厂",       lat:29.5535, lon:106.5390},
+    sd:    {n:"长江索道·新华路",lat:29.5545, lon:106.5835},
+    nssd:  {n:"长江索道·上新街",lat:29.5480, lon:106.5900},
+    ns:    {n:"南山一棵树",     lat:29.5045, lon:106.5945},
+    cqk:   {n:"磁器口",         lat:29.5795, lon:106.4495},
+    bgg:   {n:"白公馆",         lat:29.5730, lon:106.4380},
+    zzd:   {n:"渣滓洞",         lat:29.5810, lon:106.4300},
+    gyq:   {n:"观音桥",         lat:29.5755, lon:106.5320}
+  };
+  var ROUTES = {
+    all: ["air","jfb","sbt","hgh","lfs","hyd","lzb","el2","sd","nssd","ns","cqk","bgg","zzd","gyq"],
+    d1:  ["air","jfb","sbt","hgh","lfs","hyd"],
+    d2:  ["jfb","lzb","el2","sd","nssd","ns"],
+    d3:  ["jfb","cqk","bgg","zzd","gyq","air"],
+    air: ["air","jfb"]
+  };
+  var COLORS = {all:"#a63b32", d1:"#a63b32", d2:"#2f6b6b", d3:"#9a6a1e", air:"#0f4c9b"};
+  var frame = document.getElementById("mapFrame");
+  var btns = document.querySelectorAll(".map-btn");
+  var seq = 0;
+
+  function build(key){
+    var ids = ROUTES[key], c = COLORS[key];
+    var ll = ids.map(function(id){ return [P[id].lat, P[id].lon]; });
+    frame.innerHTML = "";
+    if (window.L) {
+      // 有 Leaflet：画折线 + 编号点位，可缩放拖动
+      var div = document.createElement("div");
+      div.id = "cqmap" + (++seq);
+      div.style.cssText = "width:100%;height:100%;min-height:520px";
+      frame.appendChild(div);
+      var map = L.map(div.id, {scrollWheelZoom: false}).setView([CQ.lat, CQ.lon], 11);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 18, attribution: "Esri"
+      }).addTo(map);
+      var line = L.polyline(ll, {color:c, weight:4, opacity:.85}).addTo(map);
+      ids.forEach(function(id, i){
+        L.circleMarker(ll[i], {radius:13, color:"#fff", weight:2, fillColor:c, fillOpacity:1})
+          .addTo(map)
+          .bindTooltip(String(i+1) + " · " + P[id].n, {permanent:true, direction:"top", offset:[0,-10], className:"cq-tip"});
+      });
+      map.fitBounds(line.getBounds(), {padding:[40,40]});
+      setTimeout(function(){ map.invalidateSize(); }, 200);
+    } else {
+      // 兜底：Google Maps 嵌入（无需 key）
+      var ifr = document.createElement("iframe");
+      ifr.loading = "lazy";
+      ifr.referrerPolicy = "no-referrer-when-downgrade";
+      ifr.title = "重庆三日动线地图";
+      ifr.src = "https://www.google.com/maps?saddr=" + P[ids[0]].lat + "," + P[ids[0]].lon +
+                "&daddr=" + ll.slice(1).map(function(p){return p[0]+","+p[1];}).join("|") +
+                "&travelmode=driving&output=embed";
+      frame.appendChild(ifr);
+    }
+  }
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      btns.forEach(function(x){x.classList.remove("on");});
+      b.classList.add("on");
+      build(b.dataset.day);
+    });
+  });
+  build("all");
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+  if (!window.L) { return; }
+  document.querySelectorAll(".map-btn").forEach(function(b){ b.click(); });
+  var on = document.querySelector('.map-btn[data-day="all"]');
+  if (on) { on.click(); }
+})();
+</script>
+<!-- ============ DAY 1 ============ -->
+<section id="day1">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">DAY 01 · 中午抵渝 · 母城核心 + 夜景</div>
+      <h2>解放碑 · 十八梯 · 湖广会馆 · 来福士 · 洪崖洞</h2>
+      <p>中午落地<strong>江北国际机场 T3</strong>，<strong>地铁 10 号线（T3 航站楼站）→ 3 号线「临江门」</strong>，全程约 60 分钟，出站即解放碑步行街；行李多直接打车约 40–50 分钟、60–80 元。下午先下十八梯老街，再沿长江边走到湖广会馆；傍晚上来福士朝天门广场看两江交汇，天黑后沿嘉陵江边走到<strong>洪崖洞</strong>。全天基本平路，把爬坡留给 Day 2。洪崖洞免费但<strong>观景平台需在公众号预约</strong>，节假日一定要提前约。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">12:30<small>至 13:10</small></div>
+        <div class="tl-body">
+          <h4>落地江北国际机场 T3 · 地铁到临江门 <span class="tl-tag">约 60 分钟</span></h4>
+          <p>取完行李出到达厅，<strong>B1 层就是地铁 10 号线「T3 航站楼」站</strong>：坐 10 号线（往兰花路方向）到「红土地」换 <strong>3 号线</strong>（往鱼洞方向）到「临江门」，全程约 60 分钟、票价 8 元左右。<strong>从 2 号口出站</strong>，上来就是解放碑步行街西侧。行李多就直接打车/网约车，走机场高速约 40–50 分钟、60–80 元。行李先到酒店寄存——渝中半岛的酒店大多集中在解放碑、临江门一带，步行 5–10 分钟可达。</p>
+          <p class="tl-tip"><b>别搞错航站楼</b>：江北机场有 <strong>T3（T3A）</strong> 与 <strong>T2</strong> 两个航站楼，两者相距 6 公里，之间有<strong>机场捷运/摆渡车</strong>（约 10–15 分钟）。<strong>订票和打车时都要看清是 T2 还是 T3</strong>；T3 才有地铁 10 号线，T2 要先坐摆渡车到 T3 再进地铁。另外机场快线 <strong>K01</strong>（T3 → 解放碑/上清寺方向）也可直达渝中，约 50 分钟、15 元，适合行李多又不想换乘。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">13:10<small>至 14:20</small></div>
+        <div class="tl-body">
+          <h4>解放碑步行街 · 午饭 <span class="tl-tag">约 1 小时</span></h4>
+          <p>解放碑是渝中的地标原点，周围一圈就是八一路好吃街、较场口、临江门。第一顿建议直接吃<strong>重庆小面</strong>或<strong>酸辣粉</strong>垫肚子——花市豌杂面、胖妹面庄都在步行范围内，人均 15–25 元，快、准、不占时间。<strong>想吃正经的不辣正餐</strong>，解放碑步行圈里有<em>南京汤包</em>、<em>光头小炒</em>、<em>熨斗糕老烧饼</em>，以及非遗老字号<em>丘二馆</em>（土鸡汤，双人餐 98 元）。</p>
+          <p><b>为什么先吃小面</b>：重庆人的早饭/午饭本来就是小面，正餐火锅留到晚上。第一天中午吃得太重，下午爬十八梯会很难受。</p>
+          <p class="tl-tip"><b>时间怎么卡</b>：13:10 坐下、13:50 吃完，留 30 分钟在步行街拍解放碑碑体与周边高楼，14:20 出发去十八梯。</p>
+        </div>
+      </div>
+
+      <div class="tl-item hl">
+        <div class="tl-time">14:20<small>至 15:40</small></div>
+        <div class="tl-body">
+          <h4>十八梯传统风貌区 <span class="tl-tag must">必去</span><span class="tl-tag">免费</span></h4>
+          <p>从解放碑往南步行 10 分钟就到十八梯。这是老重庆「上半城—下半城」之间最著名的一段<strong>石阶老街</strong>，青石梯道两侧是吊脚楼式的木构店铺、茶馆、糖画摊。<strong>从北口（较场口一侧）往下走</strong>，一路下到南口，全程约 500 米、落差 50 多米，<strong>下行 20 分钟、上行要 40 分钟</strong>，所以一定按「上 → 下」的方向走。</p>
+          <p><b>看什么</b>：梯道本身 + 两侧老墙 + 从下往上回望的层层叠叠屋顶。傍晚灯笼亮起后更好看，但那时人最多，白天来反而能拍空镜。</p>
+          <p class="tl-tip"><b>省力做法</b>：走到南口后<strong>不要原路爬回去</strong>，从南口出去沿中兴路向东步行 10 分钟就是湖广会馆，路线自然接上。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">15:40<small>至 16:40</small></div>
+        <div class="tl-body">
+          <h4>湖广会馆 <span class="tl-tag">25 元</span></h4>
+          <p>长江边上的清代移民会馆建筑群，<strong>禹王宫、齐安公馆、广东公所</strong>三组院落连成一片，黄色封火墙 + 戏台 + 木雕，是重庆现存最完整的古建筑群。看点集中在<strong>戏台的木雕藻井</strong>和临江的封火墙轮廓。</p>
+          <p><b>为什么值得 25 元</b>：渝中半岛几乎被拆光了，这里是少有能看清「老重庆长什么样」的地方，而且游客比洪崖洞少一个量级。</p>
+          <p class="tl-tip"><b>开放时间</b>：9:00–17:00（16:30 停止入场），周一不闭馆。逛完从东水门大桥方向出来，正好接来福士。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">16:40<small>至 17:40</small></div>
+        <div class="tl-body">
+          <h4>来福士 · 朝天门广场 <span class="tl-tag">免费</span><span class="tl-tag opt">观景台另计</span></h4>
+          <p>朝天门是<strong>长江与嘉陵江交汇</strong>的地方，两江水色一清一浊，在江心拉出一条分界线。来福士那组「帆船」造型的塔楼就压在朝天门码头上，广场层免费开放，站在栏杆边就能看两江交汇与对岸的江北嘴。</p>
+          <p><b>要不要上观景台</b>：来福士「探索舱」观景台约 120 元，能上 250 米高空看两江；<strong>预算紧就跳过</strong>，广场层已经够看，且 Day 2 的南山一棵树视角更全。</p>
+          <p class="tl-tip"><b>时间点</b>：17:00 前后到，正好赶上日落前的斜光，江面反光最好看。看完沿嘉陵江边步道往西走，20 分钟到洪崖洞。</p>
+        </div>
+      </div>
+
+      <div class="tl-item hl">
+        <div class="tl-time">18:00<small>至 20:30</small></div>
+        <div class="tl-body">
+          <h4>洪崖洞 · 夜景 + 晚饭 <span class="tl-tag must">必去</span><span class="tl-tag">免费</span></h4>
+          <p>11 层吊脚楼群贴着嘉陵江崖壁堆叠，晚上 6 点后整片亮灯，就是那个「千与千寻」的画面。<strong>最佳机位不在洪崖洞里，而在对岸的千厮门大桥上</strong>——上桥走到江心，回头拍整片灯火，是全网最出片的角度。</p>
+          <p><b>动线</b>：从朝天门沿嘉陵江步道走到洪崖洞（20 分钟）→ 先在 1 层江边仰拍 → 上到 11 层（有电梯，别爬楼梯）→ 从 11 层出去上千厮门大桥 → 桥上拍全景 → 下桥回解放碑吃晚饭。</p>
+          <p class="tl-tip"><b>避坑</b>：洪崖洞内部是商铺，<strong>不要在里面的餐厅吃饭</strong>（贵且难吃）；观景平台人流管控时需公众号预约。周末与节假日 19:00–21:00 人最多，想拍空镜就 18:00 前到。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">20:30<small>至 22:00</small></div>
+        <div class="tl-body">
+          <h4>回解放碑 · 第一顿火锅 <span class="tl-tag">人均 60–100 元</span></h4>
+          <p>从千厮门大桥下来步行 15 分钟回解放碑。第一晚吃火锅，<strong>本地人几乎不吃大连锁</strong>，选居民楼里的社区店：<strong>春红火锅</strong>、<strong>陶婆婆火锅</strong>、<strong>孔二火锅</strong>、<strong>大龙火锅</strong>（牛油重、越煮越香）；想吃「香而不燥」的荔枝味型就选<strong>丁眼镜火锅</strong>。牛油锅底基本 40 元以内，人均 60–100 元。</p>
+          <p class="tl-tip"><b>点单口诀</b>：<strong>九宫格 + 牛油锅底</strong>，毛肚、鸭肠、黄喉、酥肉、耗儿鱼必点；<strong>香油 + 蒜泥 + 香菜</strong>是标准蘸碟，别加麻酱。<strong>有人不吃辣就点鸳鸯锅</strong>——重庆最辣的店也都有清汤锅；微辣对外地人已经足够。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ DAY 2 ============ -->
+<section id="day2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">DAY 02 · 山城立体</div>
+      <h2>李子坝 · 鹅岭二厂 · 长江索道 · 南山一棵树</h2>
+      <p>这一天专门看重庆「立体」的那一面：轻轨从居民楼中间穿过去、厂房改的文创园挂在半山腰、索道横跨长江、南山顶上把两江交汇一眼看完。<strong>上下坡最多的一天</strong>，穿运动鞋，别带大箱子。</p>
+    </div>
+
+    <div class="day-hero">
+      <div class="day-hero-cap">
+        <span>李子坝 · 轻轨穿楼</span>
+        <p>2 号线从一栋 19 层居民楼的 6–8 层穿过去，楼下就是观景平台。这是重庆最著名的一张「城市名片」，也是理解这座山城怎么修楼的最好注脚。</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">09:00<small>至 10:00</small></div>
+        <div class="tl-body">
+          <h4>轻轨 2 号线到李子坝 · 穿楼观景平台 <span class="tl-tag must">必去</span><span class="tl-tag">免费</span></h4>
+          <p>从临江门坐 <strong>2 号线</strong>（往鱼洞方向）4 站到「李子坝」，出站下到<strong>李子坝观景平台</strong>——就在穿楼那栋楼的马路对面，专门修了台阶与平台给游客拍照。列车大约 <strong>3–5 分钟一班</strong>，等两班就能拍到满意的。</p>
+          <p><b>看什么</b>：列车从楼体中间钻出、楼上是住户、楼下是马路，三层空间叠在一起。<strong>楼里那几层是车站</strong>，不是住户，所以没有噪音扰民问题——这是设计时就把轨道层预留出来的。</p>
+          <p class="tl-tip"><b>拍照位</b>：平台正中偏左，能同时框进楼体与列车；<strong>不要站在马路边</strong>，车流快。想拍列车进楼的瞬间，用连拍，别指望单张。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">10:00<small>至 10:30</small></div>
+        <div class="tl-body">
+          <h4>步行上鹅岭 · 一段真正的山城路 <span class="tl-tag">约 30 分钟</span></h4>
+          <p>从李子坝往鹅岭走，是这一天唯一一段「纯爬坡」：沿<strong>李子坝正街 → 鹅岭正街</strong>上行，落差 60 多米，<strong>步行 25–30 分钟</strong>。不想爬就打车（起步价 10 元，5 分钟），或者坐 2 号线回较场口再换乘。</p>
+          <p class="tl-tip"><b>这就是重庆</b>：地图上两点直线 800 米，实际要绕三层马路。<strong>别信导航的「步行 8 分钟」</strong>，山城的直线距离没有意义。</p>
+        </div>
+      </div>
+
+      <div class="tl-item hl">
+        <div class="tl-time">10:30<small>至 12:30</small></div>
+        <div class="tl-body">
+          <h4>鹅岭二厂文创公园 <span class="tl-tag must">必去</span><span class="tl-tag">免费</span></h4>
+          <p>前身是<strong>民国中央银行印钞厂</strong>，后来是重庆印制二厂，现在改成文创园。红砖厂房、铁架楼梯、涂鸦墙、独立书店与咖啡馆挤在几层台地上，<strong>《从你的全世界路过》</strong>在这里取景后彻底出圈。</p>
+          <p><b>怎么逛</b>：从下层广场往上走，一层层台地往上，每层都有露台可以俯瞰嘉陵江与对岸的江北嘴。<strong>顶层天台是全场最佳机位</strong>，能拍到江、桥、楼三层。</p>
+          <p class="tl-tip"><b>时间怎么卡</b>：10:30 进、12:30 出，2 小时足够逛完 + 喝杯咖啡。园区里有简餐，午饭可以直接在这里解决；想吃正经的就下山回渝中。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">12:30<small>至 14:00</small></div>
+        <div class="tl-body">
+          <h4>鹅岭公园 · 午饭 <span class="tl-tag">免费</span><span class="tl-tag opt">可选</span></h4>
+          <p>二厂隔壁就是<strong>鹅岭公园</strong>，重庆最早的私家园林之一，<strong>瞰胜楼</strong>（两江亭）能俯瞰长江与嘉陵江。公园免费，走一圈 40 分钟。午饭在公园周边或回较场口吃。</p>
+          <p class="tl-tip"><b>取舍</b>：体力一般就跳过公园，直接在二厂吃完下山；<strong>瞰胜楼的视角和南山一棵树重复</strong>，晚上还要上南山，白天不必重复看全景。</p>
+        </div>
+      </div>
+
+      <div class="tl-item hl">
+        <div class="tl-time">14:30<small>至 16:00</small></div>
+        <div class="tl-body">
+          <h4>长江索道 · 过江到南岸 <span class="tl-tag must">必去</span><span class="tl-tag">单程 20 元</span></h4>
+          <p>从鹅岭下山回渝中，到<strong>新华路的长江索道北站</strong>（小什字站 5A 出口步行 5 分钟）。索道横跨长江，<strong>单程约 5 分钟</strong>，一个轿厢挤 30 多人，从江面上方掠过，两岸高楼与江面船只全在脚下。</p>
+          <p><b>票价与排队</b>：单程 20 元、往返 30 元。<strong>务必提前在「重庆索道」公众号预约购票并选时段</strong>，现场排队周末能到 1 小时以上。买了往返票的要注意：<strong>返程也要重新排队</strong>，所以本行程只买单程，过江后从南岸走。</p>
+          <p class="tl-tip"><b>站哪边</b>：<strong>靠江心一侧（右侧）</strong>视野最好，能看到渝中半岛的天际线。上轿厢后往右前方挤，别站在门口。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">16:00<small>至 17:30</small></div>
+        <div class="tl-body">
+          <h4>南岸 · 龙门浩老街 / 弹子石老街 <span class="tl-tag">免费</span><span class="tl-tag opt">二选一</span></h4>
+          <p>索道南站下来就是<strong>上新街</strong>一带。<strong>龙门浩老街</strong>是开埠时期的洋行、使馆建筑群，紧贴南滨路，看对岸渝中的天际线最直观；<strong>弹子石老街</strong>更偏商业，但夜景灯光做得足。</p>
+          <p class="tl-tip"><b>选哪个</b>：想拍对岸渝中半岛的<strong>城市天际线</strong>选龙门浩；想逛街吃饭选弹子石。<strong>两个都免费</strong>，都不需要预约。</p>
+        </div>
+      </div>
+
+      <div class="tl-item hl">
+        <div class="tl-time">18:00<small>至 20:00</small></div>
+        <div class="tl-body">
+          <h4>南山一棵树观景台 · 两江夜景 <span class="tl-tag must">必去</span><span class="tl-tag">30 元</span></h4>
+          <p>从南岸打车或坐公交上南山（约 20 分钟、打车 25–35 元），到<strong>南山一棵树观景台</strong>。这里海拔 400 多米，正对渝中半岛，<strong>是整个重庆看夜景最完整的一个点</strong>——两江交汇、半岛楼群、跨江大桥一次全收。</p>
+          <p><b>时间点</b>：<strong>18:30 前到</strong>，先看日落，19:00 后灯光全亮。门票 30 元，现场买即可，节假日建议线上预约。</p>
+          <p class="tl-tip"><b>返程</b>：下山打车不好叫，<strong>20:00 前就往下走</strong>，或坐景区外的公交到南坪再换轻轨 3 号线回渝中。别拖到 21:00 之后，山上车少。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">20:30<small>至 22:00</small></div>
+        <div class="tl-body">
+          <h4>回渝中 · 江湖菜（有辣有不辣）<span class="tl-tag">人均 60–100 元</span></h4>
+          <p>第二晚换口味，吃<strong>江湖菜</strong>——重庆本地人日常下馆子的正餐形态，爆炒为主、鲜香为先，<strong>并非全是辣</strong>。首选<strong>饭江湖·江湖菜（湖广会馆店）</strong>：小什字步行 10 分钟、来福士旁边，玩完江边正好顺路；备选<strong>醉八仙热酒馆</strong>（解放碑附近）、<strong>曾老幺鱼庄</strong>（来福士旁）、<strong>鬼冒火姜丝兔</strong>（江北）。</p>
+          <p class="tl-tip"><b>辣/不辣双轨点单</b>：辣菜点<em>来凤鱼</em>、<em>璧山兔</em>、<em>辣子鸡</em>；不辣菜点<em>鸡豆花</em>、<em>开水白菜</em>、<em>鱼香肉丝</em>（酸甜口）、<em>白油肉片</em>、<em>清炒时蔬</em>、<em>土鸡汤</em>。江湖菜<strong>按人头点 2 个菜就够</strong>，分量极大，别多叫。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ DAY 3 ============ -->
+<section id="day3">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">DAY 03 · 出城 + 返程</div>
+      <h2>磁器口 · 白公馆渣滓洞 · 观音桥</h2>
+      <p>最后一天往西出城：轻轨 1 号线到<strong>磁器口</strong>古镇，逛完顺路上歌乐山看<strong>白公馆、渣滓洞</strong>（免费，需实名预约）；下午回城到<strong>观音桥</strong>吃最后一顿、买伴手礼，<strong>16:30 前必须收工</strong>，坐 3 号线去<strong>江北国际机场</strong>赶飞机（地铁只到 T2，去 T3 要换捷运，全程算 60 分钟）。</p>
+    </div>
+
+    <div class="day-hero">
+      <div class="day-hero-cap">
+        <span>磁器口 · 嘉陵江边的千年古镇</span>
+        <p>明清时期的水陆码头，青石板路两侧是吊脚楼与老茶馆。商业化程度高，但清晨与傍晚的巷子仍然值得走。</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">09:00<small>至 09:40</small></div>
+        <div class="tl-body">
+          <h4>轻轨 1 号线到磁器口 <span class="tl-tag">约 35 分钟</span></h4>
+          <p>从较场口或小什字坐 <strong>1 号线</strong>（往璧山方向）到「磁器口」站，<strong>1 号口出站步行 5 分钟</strong>就是古镇入口。全程约 35 分钟，不用换乘。</p>
+          <p class="tl-tip"><b>早点到</b>：磁器口 10:00 后开始挤，<strong>9:30 前进去</strong>能拍到相对空的石板街。行李寄存在酒店，别拖着箱子逛古镇。</p>
+        </div>
+      </div>
+
+      <div class="tl-item hl">
+        <div class="tl-time">09:40<small>至 11:00</small></div>
+        <div class="tl-body">
+          <h4>磁器口古镇 <span class="tl-tag must">必去</span><span class="tl-tag">免费</span></h4>
+          <p>主街是<strong>一条青石板路直通嘉陵江边</strong>，两侧是陈麻花、毛血旺、酸辣粉、糍粑的店铺。往两侧的支巷钻进去人少很多，<strong>宝轮寺</strong>在支巷尽头，是古镇里唯一值得进的老建筑。</p>
+          <p><b>吃什么</b>：<strong>陈麻花</strong>（现炸、按斤买）、<strong>毛血旺</strong>（发源地之一）、<strong>磁器口糍粑</strong>、酸辣粉。别在主街最中间那几家买，往里走 50 米价格就降下来。</p>
+          <p class="tl-tip"><b>避坑</b>：主街的「老字号」大多是加盟店，<strong>看哪家本地人排队就买哪家</strong>。古镇本身免费，个别院落单独收费 5–10 元，可跳过。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">11:00<small>至 11:30</small></div>
+        <div class="tl-body">
+          <h4>打车上歌乐山 <span class="tl-tag">约 20 元</span></h4>
+          <p>从磁器口打车到<strong>白公馆</strong>约 15 分钟、20 元上下。歌乐山上是<strong>红岩联线</strong>的几个景点：白公馆、渣滓洞、松林坡，彼此步行 10–15 分钟。</p>
+          <p class="tl-tip"><b>顺序</b>：先白公馆、后渣滓洞，两个都在山上，<strong>从白公馆往下走到渣滓洞</strong>是下坡，反向要爬。</p>
+        </div>
+      </div>
+
+      <div class="tl-item hl">
+        <div class="tl-time">11:30<small>至 13:00</small></div>
+        <div class="tl-body">
+          <h4>白公馆 · 渣滓洞 <span class="tl-tag must">必去</span><span class="tl-tag">免费 · 需预约</span></h4>
+          <p><strong>白公馆</strong>原是四川军阀白驹的郊外别墅，后被改为军统看守所；<strong>渣滓洞</strong>原是小煤窑，后被改成监狱。两处都是<strong>《红岩》</strong>故事的原型地，现在是爱国主义教育基地，<strong>免费参观但必须提前在「红岩联线」公众号实名预约</strong>。</p>
+          <p><b>看什么</b>：白公馆的牢房与刑讯室、渣滓洞的围墙与哨楼。<strong>两处都有讲解</strong>，跟着听 20 分钟比自己看强得多。</p>
+          <p class="tl-tip"><b>开放时间</b>：9:00–17:00（16:30 停止入场），<strong>周一闭馆</strong>。若行程落在周一，把这段换成<strong>重庆中国三峡博物馆</strong>（也是周一闭馆，需再调）或直接提前去观音桥。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">13:00<small>至 14:30</small></div>
+        <div class="tl-body">
+          <h4>下山 · 午饭 <span class="tl-tag">人均 30–50 元</span></h4>
+          <p>从渣滓洞打车下山回磁器口或直接去沙坪坝，午饭吃<strong>磁器口毛血旺</strong>或沙坪坝的<strong>小面 / 抄手</strong>。沙坪坝三峡广场一带选择最多。</p>
+          <p class="tl-tip"><b>时间怎么卡</b>：13:00 坐下、14:00 吃完，14:30 出发去观音桥，留足 2 小时逛 + 买伴手礼。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">14:30<small>至 16:30</small></div>
+        <div class="tl-body">
+          <h4>观音桥商圈 · 收尾 <span class="tl-tag">免费</span></h4>
+          <p>从沙坪坝坐 <strong>3 号线</strong>到「观音桥」，这是重庆最热闹的商圈之一，<strong>北城天街</strong>与<strong>九街</strong>一带吃喝购物都全。适合最后买伴手礼：火锅底料、陈麻花、合川桃片、涪陵榨菜。</p>
+          <p class="tl-tip"><b>伴手礼在哪买</b>：<strong>超市比景区便宜一半</strong>——观音桥的永辉、新世纪超市都有火锅底料专柜，比洪崖洞、磁器口的店便宜且能开发票。</p>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-time">16:30<small>至 18:00</small></div>
+        <div class="tl-body">
+          <h4>返程 · 观音桥 → 江北国际机场 <span class="tl-tag must">必须收工</span></h4>
+          <p>观音桥坐 <strong>3 号线（往江北机场方向）</strong>直达「江北机场 T2」站，约 40 分钟，出站换机场捷运/摆渡车到 <strong>T3</strong>（约 10–15 分钟）。<strong>全程算 60 分钟</strong>，国内航班<strong>提前 2 小时到航站楼</strong>，倒排时间：航班 19:00 → 17:00 到 T3 → 16:00 从观音桥出发。<strong>行李多直接打车</strong>，观音桥到 T3 约 30–40 分钟、60–80 元，比地铁稳。</p>
+          <p class="tl-tip"><b>别踩的坑</b>：① 3 号线在观音桥要坐<strong>往江北机场方向</strong>，别坐反；② 地铁只到 <strong>T2</strong>，若航班在 <strong>T3</strong> 必须再换捷运/摆渡车，<strong>多留 20 分钟</strong>；③ 打车/网约车下单时把航站楼选对，T2 与 T3 相距 6 公里，走错了很麻烦。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 预约清单 ============ -->
+<section id="booking">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">BOOKING</div>
+      <h2>预约清单 · 三处必须提前抢</h2>
+      <p>重庆大部分景点免费且无需预约，真正会卡住行程的只有三处：<strong>长江索道、洪崖洞观景平台、白公馆渣滓洞</strong>。其余现场买票即可。</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="bk-table">
+        <thead>
+          <tr>
+            <th>场馆</th>
+            <th>票价</th>
+            <th>放票规则</th>
+            <th>预约渠道</th>
+            <th>关键提醒</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-hot">
+            <td><strong>长江索道</strong><br><span class="sm">Day2 下午 · 新华路北站</span></td>
+            <td>单程 20 元<br>往返 30 元</td>
+            <td><strong>提前 1–3 天</strong><br>分时段放票</td>
+            <td>「重庆索道」公众号 / 小程序</td>
+            <td><strong>最紧张的一处</strong>。周末现场排队可达 1 小时以上。买<strong>单程</strong>即可，往返要重新排队。预约时选 14:30–15:30 时段，与本行程一致。</td>
+          </tr>
+          <tr>
+            <td><strong>洪崖洞观景平台</strong><br><span class="sm">Day1 傍晚 · 嘉陵江边</span></td>
+            <td>免费</td>
+            <td>人流管控时<strong>当日</strong>放号</td>
+            <td>「洪崖洞」公众号</td>
+            <td>平时自由进出；<strong>节假日与周末 19:00–21:00 会限流</strong>，需扫码预约进场。想拍空镜就 18:00 前到，避开管控时段。</td>
+          </tr>
+          <tr>
+            <td><strong>白公馆 · 渣滓洞</strong><br><span class="sm">Day3 上午 · 歌乐山</span></td>
+            <td>免费</td>
+            <td><strong>提前 1–7 天</strong><br>实名预约</td>
+            <td>「红岩联线」公众号</td>
+            <td><strong>周一闭馆</strong>；9:00–17:00 开放，16:30 停止入场。带身份证入园。<strong>若行程含周一，这段必须换成室内备选</strong>。</td>
+          </tr>
+          <tr>
+            <td><strong>南山一棵树</strong><br><span class="sm">Day2 傍晚 · 南山</span></td>
+            <td>30 元</td>
+            <td>现场购票</td>
+            <td>景区售票处 / 线上</td>
+            <td>9:00–22:30 开放。<strong>节假日建议线上预约</strong>，平日现场买即可。18:30 前到看日落。</td>
+          </tr>
+          <tr>
+            <td><strong>湖广会馆</strong><br><span class="sm">Day1 下午 · 东水门</span></td>
+            <td>25 元</td>
+            <td>现场购票</td>
+            <td>售票处 / 线上</td>
+            <td>9:00–17:00（16:30 停止入场），<strong>周一不闭馆</strong>。无需预约。</td>
+          </tr>
+          <tr>
+            <td><strong>磁器口 · 十八梯 · 解放碑</strong><br><span class="sm">Day1 / Day3</span></td>
+            <td>免费</td>
+            <td>无需预约</td>
+            <td>—</td>
+            <td>街区全天开放。<strong>磁器口 10:00 后极挤</strong>，9:30 前进；十八梯白天人少、傍晚灯亮。</td>
+          </tr>
+          <tr>
+            <td><strong>李子坝 · 鹅岭二厂</strong><br><span class="sm">Day2 上午</span></td>
+            <td>免费</td>
+            <td>无需预约</td>
+            <td>—</td>
+            <td>观景平台全天开放；二厂园区 10:00–22:00。<strong>周一园区部分店铺休息</strong>，但园区本身开放。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bk-notes">
+      <div class="bk-note">
+        <h4>① 抢票倒排（按出行日 D 计算）</h4>
+        <p><strong>D-3</strong>：约长江索道（选 14:30 时段）+ 白公馆渣滓洞（选 D+2 上午）。<strong>D-1</strong>：确认洪崖洞是否限流、南山一棵树是否需线上预约。<strong>D 当天</strong>：18:00 前到洪崖洞，避开限流。<strong>索道票放完就没有</strong>，宁早不晚。</p>
+      </div>
+      <div class="bk-note">
+        <h4>② 周一避雷</h4>
+        <p>重庆<strong>白公馆、渣滓洞、三峡博物馆、重庆自然博物馆</strong>周一闭馆。<strong>若行程含周一</strong>，当天只能排：解放碑、洪崖洞、十八梯、磁器口、李子坝、鹅岭二厂、长江索道、南山一棵树——即把 Day1 与 Day2 拼成一天，Day3 的歌乐山段换成<strong>观音桥 + 鹅岭公园</strong>或直接提前返程。</p>
+      </div>
+      <div class="bk-note">
+        <h4>③ 其他票价参考</h4>
+        <p>来福士探索舱观景台约 120 元（可跳过）；鹅岭公园免费（瞰胜楼 10 元）；长江索道单程 20 / 往返 30；南山一棵树 30；湖广会馆 25；磁器口古镇免费（个别院落 5–10 元）；洪崖洞免费；十八梯免费；解放碑免费；李子坝免费；鹅岭二厂免费。</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 全部备选项 ============ -->
+<section id="options">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">OPTIONS</div>
+      <h2>全部备选项 · 你后续再定</h2>
+      <p>下面把每个分叉点的<strong>所有</strong>可选方案并列列出，标注耗时、票价与取舍理由。<strong>默认方案已标「默认」，其余留给你拍板。</strong></p>
+    </div>
+
+    <div class="opt-group">
+      <div class="opt-group-head">
+        <span class="og-letter">A</span>
+        <div>
+          <h3>Day 1 下午 · 十八梯之后怎么走</h3>
+          <p>核心矛盾：湖广会馆要不要进，以及来福士观景台上不上。</p>
+        </div>
+      </div>
+      <div class="opt-list">
+        <div class="opt opt-default">
+          <div class="opt-head"><span class="opt-id">A1</span><span class="opt-badge">默认</span></div>
+          <h4>湖广会馆 + 来福士广场层，17:40 转洪崖洞</h4>
+          <p>十八梯南口出来步行 10 分钟进湖广会馆（25 元），看清代的移民会馆建筑群与戏楼；16:40 出来沿东水门大桥方向走到朝天门，来福士广场层免费看两江交汇。时间刚好卡在日落前。</p>
+          <div class="opt-meta"><span>耗时 3 h</span><span>票价 25 元</span><span>顺路不折返</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">A2</span></div>
+          <h4>跳过湖广会馆，直接去来福士 + 上探索舱</h4>
+          <p>把 25 元门票省下，换成来福士 250 米观景台（约 120 元）。高空看两江更震撼，但<strong>和 Day2 南山一棵树视角重复</strong>，且贵 5 倍。适合「就想上高楼」的人。</p>
+          <div class="opt-meta"><span>耗时 2 h</span><span>票价 120 元</span><span>视角重复 · 偏贵</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">A3</span></div>
+          <h4>加一站：三峡博物馆 + 人民大礼堂</h4>
+          <p>从十八梯回较场口坐 2 号线 1 站到「曾家岩」，<strong>重庆中国三峡博物馆</strong>（免费，周一闭馆）看三峡文物与城市史，对面就是<strong>人民大礼堂</strong>（外观免费，进去 10 元）。<strong>代价是洪崖洞夜景要压到 19:00 之后</strong>，人会更多。</p>
+          <div class="opt-meta"><span>耗时 2.5 h</span><span>票价 0–10 元</span><span>需砍掉来福士</span></div>
+        </div>
+        <div class="opt-meta opt-meta-excl">
+          <span>已排除：白象居（居民楼，非景点，打扰住户）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <div class="opt-group-head">
+        <span class="og-letter">B</span>
+        <div>
+          <h3>Day 2 · 山城立体日怎么排</h3>
+          <p>核心矛盾：索道过江后，南岸是逛街还是直接上南山。</p>
+        </div>
+      </div>
+      <div class="opt-list">
+        <div class="opt opt-default">
+          <div class="opt-head"><span class="opt-id">B1</span><span class="opt-badge">默认</span></div>
+          <h4>龙门浩老街 1.5 h → 南山一棵树</h4>
+          <p>索道南站下来步行 10 分钟就是龙门浩老街，开埠时期的洋行与使馆建筑，贴着南滨路看对岸渝中天际线最清楚。<strong>免费、人少</strong>，17:30 打车或公交上南山，18:30 前到观景台。</p>
+          <div class="opt-meta"><span>耗时 1.5 h</span><span>票价 免费</span><span>天际线最出片</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">B2</span></div>
+          <h4>弹子石老街 + 长嘉汇</h4>
+          <p>比龙门浩更商业化，但夜景灯光做得足，长嘉汇购物公园的观景平台也能看两江。适合<strong>想顺便吃饭购物</strong>的人；纯看景不如龙门浩。</p>
+          <div class="opt-meta"><span>耗时 2 h</span><span>票价 免费</span><span>偏商业</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">B3</span></div>
+          <h4>不上南山，改在南滨路看夜景</h4>
+          <p>南滨路沿江一线都能看对岸渝中半岛的灯光，<strong>免费、不用爬山、打车好叫</strong>。代价是视角平（在江边而非山上），看不到两江交汇的全貌。<strong>体力差或带老人小孩时选这个</strong>。</p>
+          <div class="opt-meta"><span>耗时 1.5 h</span><span>票价 免费</span><span>省力 · 视角平</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">B4</span></div>
+          <h4>把李子坝换成「皇冠大扶梯 + 凯旋路电梯」</h4>
+          <p>如果对「穿楼」没兴趣，可以换成渝中的<strong>皇冠大扶梯</strong>（亚洲第二长，单程 2 元）与<strong>凯旋路电梯</strong>（1 元），同样是「山城立体交通」的样本，且就在两路口、较场口，不用跑李子坝。<strong>但李子坝是重庆名片，第一次来不建议换</strong>。</p>
+          <div class="opt-meta"><span>耗时 1 h</span><span>票价 3 元</span><span>替代方案</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <div class="opt-group-head">
+        <span class="og-letter">C</span>
+        <div>
+          <h3>Day 3 · 返程日的取舍（16:30 必须收工）</h3>
+          <p>默认已排磁器口 + 歌乐山 + 观音桥。若想放慢，可砍掉歌乐山，把磁器口看到 12:00。</p>
+        </div>
+      </div>
+      <div class="opt-list">
+        <div class="opt opt-default">
+          <div class="opt-head"><span class="opt-id">C1</span><span class="opt-badge">默认</span></div>
+          <h4>磁器口 1.5 h + 歌乐山 1.5 h + 观音桥 2 h</h4>
+          <p>本页行程即此版。三个点由 1 号线与 3 号线串起来，<strong>磁器口 → 歌乐山打车 15 分钟、歌乐山 → 沙坪坝 20 分钟</strong>，全程不折返。</p>
+          <div class="opt-meta"><span>耗时 全天</span><span>票价 免费</span><span>标准版</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">C2</span></div>
+          <h4>砍掉歌乐山，磁器口慢慢逛到 12:00</h4>
+          <p>把 1.5 小时还给磁器口，钻进支巷、坐一次老茶馆，12:00 直接回观音桥。<strong>适合不想赶、且对红色景点没兴趣的人</strong>。</p>
+          <div class="opt-meta"><span>耗时 半天</span><span>票价 免费</span><span>放慢节奏</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">C3</span></div>
+          <h4>想再补一个馆（三选一）</h4>
+          <p>若想把上午换成室内，从下面挑一个；都在渝中或沙坪坝，1.5–2 小时。</p>
+          <ul>
+            <li><strong>重庆中国三峡博物馆</strong>免费 · 曾家岩站，三峡文物 + 城市史，周一闭馆</li>
+            <li><strong>重庆自然博物馆</strong>免费 · 北碚，恐龙化石，离市区远（1 号线转 6 号线约 1 小时）</li>
+            <li><strong>红岩革命纪念馆</strong>免费 · 红岩村，与歌乐山同属红岩联线，可替代白公馆渣滓洞</li>
+          </ul>
+          <div class="opt-meta"><span>耗时 各 1.5–2 h</span><span>票价 免费</span><span>三选一</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <div class="opt-group-head">
+        <span class="og-letter">D</span>
+        <div>
+          <h3>整体节奏 · 三天要不要都排满</h3>
+          <p>下面三种节奏任选，不影响上面的分项选择。</p>
+        </div>
+      </div>
+      <div class="opt-list">
+        <div class="opt opt-default">
+          <div class="opt-head"><span class="opt-id">D1</span><span class="opt-badge">默认</span></div>
+          <h4>标准版：每天 3–4 个点</h4>
+          <p>本页行程即此版。每天一个片区，晚上留 2 小时吃饭 + 夜景，<strong>步行量 6–9 km</strong>。适合体力正常的成年人。</p>
+          <div class="opt-meta"><span>强度 中</span><span>步行 6–9 km/天</span><span>推荐</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">D2</span></div>
+          <h4>轻松版：每天 2–3 个点</h4>
+          <p>砍掉 Day2 的鹅岭公园与 Day3 的歌乐山，每天下午回酒店休息 1 小时再出门。<strong>适合带老人小孩、或夏天（7–8 月）来避暑的人</strong>——重庆夏天 38℃ 以上，中午必须躲进室内。</p>
+          <div class="opt-meta"><span>强度 低</span><span>步行 4–6 km/天</span><span>亲子 / 夏季</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">D3</span></div>
+          <h4>加量版：加武隆或大足（需多一天）</h4>
+          <p>三天不够看重庆全貌。<strong>武隆天生三桥</strong>（喀斯特地貌，《变形金刚 4》取景地）与<strong>大足石刻</strong>（世界文化遗产）都值得单独一天，但都要出城 2 小时以上，<strong>必须加第 4 天</strong>。</p>
+          <div class="opt-meta"><span>强度 高</span><span>需 +1 天</span><span>另需包车/跟团</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="opt-group">
+      <div class="opt-group-head">
+        <span class="og-letter">E</span>
+        <div>
+          <h3>景点拉满版 · 能走就全塞进去（时间不够自己砍）</h3>
+          <p>你们体力好、能走，这一组是「加量清单」：下面每个点都能插进现有动线，<strong>按顺路程度排序，越靠前越不折腾</strong>。真走不完就按顺序砍尾巴，动线不会崩。</p>
+        </div>
+      </div>
+      <div class="opt-list">
+        <div class="opt opt-default">
+          <div class="opt-head"><span class="opt-id">E1</span><span class="opt-badge">最推荐</span></div>
+          <h4>Day1 加：山城第三步道 + 中山四路</h4>
+          <p>十八梯出来往北，<strong>山城第三步道</strong>（中兴路—石板坡段）是悬在崖壁上的栈道，能一次看到长江大桥、南纪门、老居民楼三层叠景，免费、走完 40 分钟。<strong>中山四路</strong>是渝中最美的一条街，黄葛树 + 民国公馆群（桂园、周公馆），免费，适合傍晚散步拍照。</p>
+          <div class="opt-meta"><span>耗时 +1.5 h</span><span>票价 免费</span><span>步行 2–3 km</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">E2</span></div>
+          <h4>Day1 加：江北嘴 · 重庆大剧院 + 两江游船</h4>
+          <p>千厮门大桥过江就是<strong>江北嘴</strong>，<strong>重庆大剧院</strong>的玻璃幕墙 + 大剧院站 4 号口水池「天空之镜」是拍洪崖洞 + 千厮门大桥 + 来福士同框的最佳机位（免费）。<strong>两江游船</strong>在朝天门/洪崖洞码头，45–60 分钟、80–150 元，夜里从江面看两岸灯火，比在岸上更震撼。</p>
+          <div class="opt-meta"><span>耗时 +2 h</span><span>票价 0–150 元</span><span>夜景加分项</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">E3</span></div>
+          <h4>Day1 加：白象居外观 + 戴家巷崖壁步道</h4>
+          <p><strong>白象居</strong>是《火锅英雄》取景的那栋 24 层无电梯居民楼，从解放碑步行 10 分钟，<strong>只在外面拍、别上楼打扰住户</strong>。<strong>戴家巷</strong>是洪崖洞西侧的崖壁步道，能拍到洪崖洞侧面近景，人比正面少一半。</p>
+          <div class="opt-meta"><span>耗时 +1 h</span><span>票价 免费</span><span>纯拍照</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">E4</span></div>
+          <h4>Day2 加：黄桷坪涂鸦街 + 川美老校区</h4>
+          <p>从杨家坪坐 2 号线支线或打车 15 分钟到<strong>黄桷坪</strong>，整条街的老楼外墙全是涂鸦，<strong>四川美术学院黄桷坪校区</strong>（坦克库艺术中心）就在旁边，免费、出片率极高。适合拍照党，<strong>但会占掉 2 小时，需砍掉鹅岭公园</strong>。</p>
+          <div class="opt-meta"><span>耗时 +2 h</span><span>票价 免费</span><span>需砍鹅岭公园</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">E5</span></div>
+          <h4>Day2 加：南山植物园 / 黄桷垭老街</h4>
+          <p>上南山看夜景之前，先到<strong>南山植物园</strong>（20–30 元，樱花/山茶园，走完 1.5 小时）或<strong>黄桷垭老街</strong>（免费，三毛故居所在的老街，1 小时）。两个都在一棵树观景台附近，<strong>打车 5–10 分钟衔接</strong>，顺路不折返。</p>
+          <div class="opt-meta"><span>耗时 +1.5–2 h</span><span>票价 0–30 元</span><span>与夜景同片区</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">E6</span></div>
+          <h4>Day3 加：磁器口后街 + 歌乐山松林坡</h4>
+          <p>磁器口主街商业化重，<strong>后街</strong>（往凤凰溪方向）还留着老民居与茶馆，人少一半。歌乐山上除白公馆、渣滓洞，还有<strong>松林坡</strong>（杨虎城遇害处）与<strong>梅园</strong>，同属红岩联线、免费，彼此步行 10–15 分钟，能多走 40 分钟。</p>
+          <div class="opt-meta"><span>耗时 +1 h</span><span>票价 免费</span><span>不折返</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">E7</span></div>
+          <h4>Day3 加：北仓文创街区 / 九街（观音桥一带）</h4>
+          <p>观音桥收尾时，<strong>北仓文创街区</strong>（老仓库改造，书店 + 咖啡 + 小展，免费，40 分钟）就在北城天街后面；<strong>九街</strong>是重庆夜生活一条街，白天安静、适合拍街景。<strong>两个都在观音桥步行圈内，零通勤成本</strong>，买完伴手礼顺路走。</p>
+          <div class="opt-meta"><span>耗时 +1 h</span><span>票价 免费</span><span>零通勤</span></div>
+        </div>
+        <div class="opt">
+          <div class="opt-head"><span class="opt-id">E8</span></div>
+          <h4>想再加一天：大足石刻 / 武隆天生三桥</h4>
+          <p><strong>大足石刻</strong>（世界文化遗产，宝顶山 + 北山，门票 115 元起）从重庆西站坐动车约 40 分钟到大足南站再转车，全天行程；<strong>武隆天生三桥</strong>（喀斯特，《变形金刚 4》取景地）需 2 小时车程 + 全天。<strong>两个都必须加第 4 天</strong>，且建议包车或跟一日团。</p>
+          <div class="opt-meta"><span>耗时 全天</span><span>票价 115 元起</span><span>需 +1 天</span></div>
+        </div>
+        <div class="opt-meta opt-meta-excl">
+          <span>砍的顺序建议：E8 → E4 → E5 → E2 → E3 → E7 → E6 → E1（越靠前越费时间）</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="decide-box">
+      <h3>需要你拍板的三件事</h3>
+      <ol>
+        <li><strong>Day1 下午</strong>：A1 湖广会馆（默认）还是 A2 来福士观景台？</li>
+        <li><strong>Day2 南岸</strong>：B1 龙门浩（默认）、B2 弹子石，还是 B3 不上南山？</li>
+        <li><strong>Day3 上午</strong>：C1 磁器口 + 歌乐山（默认）还是 C2 只逛磁器口？</li>
+      </ol>
+      <p class="decide-tip">另外请告诉我<strong>出行日期与星期</strong>和<strong>住宿片区</strong>——这两项决定索道抢票倒排与周一闭馆避让。E 组是「加量清单」，你们能走就全加，走不完按 E 组末尾的顺序砍。<strong>你把编号告诉我（例如「A1 + B1 + C1 + D1 + E1/E2/E7」），我再出定稿版。</strong></p>
+    </div>
+  </div>
+</section>
+<!-- ============ 住宿与美食 ============ -->
+<section id="stay">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">STAY &amp; EAT</div>
+      <h2>住哪儿 · 吃什么</h2>
+      <p>三天动线都围着<strong>渝中半岛</strong>转，住宿选在解放碑—临江门一带最省通勤，去李子坝、磁器口、观音桥都能地铁直达；返程日去<strong>江北国际机场</strong>坐 3 号线约 40 分钟到 T2（再换捷运去 T3），拖箱子也不算折腾。</p>
+    </div>
+
+    <div class="stay-grid">
+      <article class="stay-card stay-best">
+        <div class="stay-badge">推荐</div>
+        <h3>解放碑 / 临江门</h3>
+        <p class="stay-sub">2 号线 · 渝中核心</p>
+        <p>Day1 全程步行可达，Day2 坐 2 号线直达李子坝，Day3 坐 1 号线去磁器口。夜里出门就是洪崖洞与八一路好吃街，酒店从快捷到高端都有。</p>
+        <div class="stay-meta">通勤最省 · 夜景最优 · 房价中等偏上</div>
+      </article>
+      <article class="stay-card">
+        <h3>较场口 / 小什字</h3>
+        <p class="stay-sub">1 / 2 号线换乘</p>
+        <p>1、2 号线在此交汇，去磁器口与李子坝都不用换乘。十八梯就在旁边，老城气息最浓，民宿多、价格弹性大。</p>
+        <div class="stay-meta">换乘最方便 · 民宿多 · 部分路段要爬坡</div>
+      </article>
+      <article class="stay-card">
+        <h3>观音桥</h3>
+        <p class="stay-sub">3 号线 · 江北</p>
+        <p>江北最热闹的商圈，3 号线直达<strong>江北国际机场</strong>（约 40 分钟到 T2，再换捷运去 T3），<strong>返程日拖箱子最省事</strong>。缺点是去渝中景点要过江，通勤多 20 分钟。</p>
+        <div class="stay-meta">返程最优 · 商业配套最好 · 去渝中偏远</div>
+      </article>
+      <article class="stay-card">
+        <h3>南滨路 / 龙门浩</h3>
+        <p class="stay-sub">南岸 · 江景房</p>
+        <p>正对渝中半岛，江景房性价比高，夜里看对岸灯火最舒服。Day2 从索道过来就在这一带。缺点是去解放碑要坐索道或绕桥。</p>
+        <div class="stay-meta">江景最优 · 安静 · 通勤依赖索道/打车</div>
+      </article>
+    </div>
+
+    <div class="food-block">
+      <h3 class="food-title">必吃清单 · 有辣有不辣</h3>
+      <p class="food-lead">下面每一格都标注了<strong>辣度</strong>，点菜时按「一辣一不辣」搭配即可。信源为小红书高赞本地人笔记（正文级），已标注赞数；具体店铺请出行前再核一次营业状态。</p>
+      <div class="food-grid">
+        <article class="shop-card">
+          <div class="shop-body">
+            <h4>重庆火锅 <span class="heat heat-hot">辣</span></h4>
+            <p class="shop-sub">九宫格 + 牛油锅底 · 人均 60–100 元</p>
+            <div class="shop-row"><b>去哪吃</b><span><strong>本地人不吃连锁</strong>，选居民楼社区店：<em>春红火锅</em>、<em>陶婆婆火锅</em>、<em>孔二火锅</em>、<em>大龙火锅</em>（牛油重）；<em>丁眼镜火锅</em>（荔枝味型，香而不燥）；<em>四财老火锅</em>（渝北回兴，青岗坪地铁站步行 5 分钟，从机场过去方便，人均 65）；<em>夏嬢老火锅</em>（人均 60）。</span></div>
+            <div class="shop-row"><b>什么时候</b><span>Day1 晚上，洪崖洞看完夜景回解放碑吃</span></div>
+            <div class="shop-dish">必点：<em>毛肚</em>、<em>鸭肠</em>、<em>黄喉</em>、<em>酥肉</em>、<em>耗儿鱼</em>。蘸碟只放香油 + 蒜泥 + 香菜，<strong>别加麻酱</strong>。<strong>不吃辣就点鸳鸯锅/清汤锅</strong>——重庆最辣的店也有。</div>
+          </div>
+        </article>
+        <article class="shop-card">
+          <div class="shop-body">
+            <h4>重庆小面 <span class="heat heat-mid">可调</span></h4>
+            <p class="shop-sub">早饭/午饭首选 · 人均 15–25 元</p>
+            <div class="shop-row"><b>去哪吃</b><span>花市豌杂面、胖妹面庄（解放碑步行圈内）</span></div>
+            <div class="shop-row"><b>什么时候</b><span>Day1 中午到渝中第一顿，快、准、不占时间</span></div>
+            <div class="shop-dish">必点：<em>豌杂面</em>、<em>牛肉面</em>、<em>酸辣粉</em>。默认「二两」；<strong>不能吃辣要说「清汤」</strong>——面、酸辣粉都可以不放辣椒。</div>
+          </div>
+        </article>
+        <article class="shop-card">
+          <div class="shop-body">
+            <h4>江湖菜 <span class="heat heat-mid">辣/不辣都有</span></h4>
+            <p class="shop-sub">第二晚正餐 · 人均 60–100 元</p>
+            <div class="shop-row"><b>去哪吃</b><span><em>饭江湖·江湖菜</em>（湖广会馆店，小什字步行 10 分钟，来福士旁）；<em>聂发财江湖菜</em>（解放碑，有「不吃辣怎么点」指南）；<em>磊哥江湖菜·老川菜</em>（观音桥北城天街对面）；<em>醉八仙热酒馆</em>（解放碑附近）；<em>曾老幺鱼庄</em>（来福士旁）；<em>鬼冒火姜丝兔</em>（江北）；<em>樊三哥大排档</em>。</span></div>
+            <div class="shop-row"><b>什么时候</b><span>Day2 从南山下来，回渝中吃</span></div>
+            <div class="shop-dish"><strong>辣</strong>：<em>来凤鱼</em>、<em>璧山兔</em>、<em>辣子鸡</em>、<em>姜丝兔</em>。<strong>不辣</strong>：<em>鸡豆花</em>、<em>开水白菜</em>、<em>鱼香肉丝</em>（酸甜口）、<em>白油肉片</em>、<em>清炒时蔬</em>。按人头点 2–3 个菜就够，分量极大。</div>
+          </div>
+        </article>
+        <article class="shop-card">
+          <div class="shop-body">
+            <h4>蹄花 · 豆花饭 <span class="heat heat-none">不辣</span></h4>
+            <p class="shop-sub">本地人日常 · 人均 25–45 元</p>
+            <div class="shop-row"><b>去哪吃</b><span>十八梯旁：<em>饭粑坨重庆蹄花</em>、<em>无名蹄花</em>、<em>殷蹄花</em>、<em>刚子蹄花</em>（蹄花店基本都有豆花饭）；荤豆花：<em>海关荤豆花</em>（观音桥）、<em>黑白荤豆花</em>（上新街）。</span></div>
+            <div class="shop-row"><b>什么时候</b><span>Day1 傍晚十八梯逛完，或 Day2 索道南站下来吃</span></div>
+            <div class="shop-dish">必点：<em>雪豆蹄花汤</em>、<em>豆花饭</em>、<em>烧白</em>。汤底本身鲜，辣不辣靠自己蘸碟决定——<strong>不吃辣就只蘸酱油/烧椒酱</strong>。</div>
+          </div>
+        </article>
+        <article class="shop-card">
+          <div class="shop-body">
+            <h4>解放碑「不太辣」四家 <span class="heat heat-none">不辣</span></h4>
+            <p class="shop-sub">老店 · 人均 20–50 元</p>
+            <div class="shop-row"><b>去哪吃</b><span><em>南京汤包</em>、<em>光头小炒</em>、<em>董妈火锅</em>（清汤锅）、<em>熨斗糕老烧饼</em>；另加<em>丘二馆</em>（非遗老字号土鸡汤，双人餐 98）。</span></div>
+            <div class="shop-row"><b>什么时候</b><span>Day1 午饭、或任何一顿想「清清口」的时候</span></div>
+            <div class="shop-dish">适合连吃两顿辣之后换口味；<strong>土鸡汤 + 汤包 + 烧饼</strong>是一套很舒服的不辣组合。</div>
+          </div>
+        </article>
+        <article class="shop-card">
+          <div class="shop-body">
+            <h4>串串 · 冒菜 <span class="heat heat-hot">辣</span></h4>
+            <p class="shop-sub">一人食友好 · 人均 40–70 元</p>
+            <div class="shop-row"><b>去哪吃</b><span><em>远玲万里香</em>、<em>手提串串香</em>（适合 1–2 人，本地人常去）；冒菜随便一家社区店都能点「微辣」。</span></div>
+            <div class="shop-row"><b>什么时候</b><span>Day2 中午在较场口/大坪一带，或任何一顿想「快一点」的正餐</span></div>
+            <div class="shop-dish">串串是牛油锅底（和成都的清油锅不同），<strong>要清汤锅也能点</strong>；冒菜可以让老板单独给你煮一份不辣的蔬菜。</div>
+          </div>
+        </article>
+        <article class="shop-card">
+          <div class="shop-body">
+            <h4>磁器口小吃 <span class="heat heat-mid">可调</span></h4>
+            <p class="shop-sub">Day3 边走边吃 · 人均 20–40 元</p>
+            <div class="shop-row"><b>去哪吃</b><span>磁器口古镇主街两侧与支巷（<strong>往里走 50 米价格就降</strong>）</span></div>
+            <div class="shop-row"><b>什么时候</b><span>Day3 上午 9:40–11:00</span></div>
+            <div class="shop-dish">必吃：<em>陈麻花</em>（现炸按斤买，不辣）、<em>糍粑</em>（不辣）、<em>毛血旺</em>（辣，发源地之一）、<em>酸辣粉</em>（可去辣）。看哪家本地人排队就买哪家。</div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="layout-note">
+      <div class="ln-icon">✎</div>
+      <div>
+        <strong>预算参考（不含住宿与往返大交通）：</strong>门票约 180 元/人（湖广会馆 25 + 长江索道单程 20 + 南山一棵树 30 + 来福士广场层免费 + 洪崖洞/十八梯/解放碑/李子坝/鹅岭二厂/磁器口/白公馆/渣滓洞免费；若上来福士探索舱另加 120 元）。餐饮按 120–180 元/天，三天约 360–540 元。<strong>Day3 返程日额外留 50–80 元打车/伴手礼</strong>（歌乐山下山与观音桥到机场一段建议打车）。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 小红书实测 ============ -->
+<section id="xhs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">XIAOHONGSHU · 实测补充</div>
+      <h2>小红书实测 · 本地人与游客踩过的坑</h2>
+      <p>以下内容来自小红书公开笔记与评论（检索于 2026-12-01），只保留<strong>能直接改变动线或省钱</strong>的信息，并标注了信源。攻略类笔记普遍带营销属性，涉及具体店铺的推荐请自行二次判断。</p>
+    </div>
+
+    <div class="xhs-intro">
+      <div class="ln-icon">!</div>
+      <div>
+        <strong>一句话结论：</strong>本页 Day 1/Day 2 的动线方向是对的（下坡、不折返），但有 4 处需要按小红书实测微调——<strong>洪崖洞机位改去对岸大剧院、长江索道必须提前两天买票并早上 7:30 取号、鹅岭二厂降低预期、住宿避开解放碑高层「大厦里的酒店」</strong>。下面逐条展开。
+      </div>
+    </div>
+
+    <div class="xhs-grid">
+
+      <article class="xhs-card xc-good">
+        <div class="xc-head"><div class="xc-badge">1</div><h4>洪崖洞 7 个机位 + 亮灯时间表</h4></div>
+        <ul>
+          <li><b>亮灯时间</b>：洪崖洞 18:30–23:00；千厮门大桥 19:30–21:30。<b>别 18:00 前就去等</b>，会白等半小时。</li>
+          <li><b>全景机位</b>：洪崖洞景区内坐电梯上 11 层 → 跟路牌上千厮门大桥 → 桥上往江心走，靠近洪崖洞一侧人挤，<b>走到桥中段人立刻变少</b>。</li>
+          <li><b>「天空之镜」</b>：大剧院轻轨站 4 号口出来直走，农业银行门口的水池可拍倒影，洪崖洞 + 千厮门大桥 + 来福士同框。</li>
+          <li><b>「爱乐之城」港风</b>：大剧院站 4 号口出来左后方几十米；<b>氛围感机位</b>在大剧院站 3 号口往千厮门大桥方向的下行桥上。</li>
+          <li><b>正面近景</b>：戴家巷步道尽头（不入住洪崖洞边民宿也能拍到同款视角）。</li>
+          <li><b>江滩公园</b>：大剧院站 2 号口 → 导航「保定门」→ 下到江滩，可近拍桥 + 洪崖洞同框，但商拍极多，别久留。</li>
+        </ul>
+        <div class="xc-src">信源：<a href="https://www.xiaohongshu.com/explore/6925cb35000000001b022cbc?xsec_token=YBct5wUhnB9XFaTqG7dme7UWZtnTlyEfa2aqOMfWs5qik%3D" target="_blank" rel="noopener">洪崖洞⑦个小众绝美机位，不绕路不踩坑（5627 赞）</a></div>
+      </article>
+
+      <article class="xhs-card xc-warn">
+        <div class="xc-head"><div class="xc-badge">2</div><h4>长江索道：不提前买票大概率坐不上</h4></div>
+        <ul>
+          <li><b>提前 2 天</b>在大众点评/官方渠道买票——<b>当天只能买后天的票</b>，现场买基本售罄。</li>
+          <li><b>取号</b>：乘坐当天在「长江索道」公众号 →「购票取号」→ OTA 线上取票，拿到排队号。<b>早上 7:30 准时抢，轻松拿 1 号</b>。</li>
+          <li><b>过号不要紧</b>，不用重新取票，工作人员会放行；号靠前则当天任意时间都能进。</li>
+          <li><b>南北站别选错</b>：南站在上新街，北站在小什字。<b>选南站坐过来</b>，下来就是北站，直接接白象居/湖广会馆/来福士/解放碑，动线最顺。</li>
+          <li><b>不要买往返</b>：往返要重新排队，一天就耗在这儿。进去后还有两段队，实测共约 30 分钟。</li>
+          <li><b>站位</b>：上车后站门边，风景最好。</li>
+        </ul>
+        <div class="xc-src">信源：<a href="https://www.xiaohongshu.com/explore/66bee5f6000000001e019fdb?xsec_token=YBxR_wMNuRboSwFy3uCqdIgSG2YNnE8wNWCNVtkVq76uM%3D" target="_blank" rel="noopener">抢到1号❗️重庆长江索道全攻略（698 赞）</a></div>
+      </article>
+
+      <article class="xhs-card xc-warn">
+        <div class="xc-head"><div class="xc-badge">3</div><h4>鹅岭二厂：降预期，或直接砍掉</h4></div>
+        <ul>
+          <li>高频吐槽：「出了李子坝地铁站<strong>爬了一座山的台阶</strong>，气喘吁吁爬上去，一看就这？」</li>
+          <li>本质是<strong>旧厂房改建的文创园</strong>——一楼文创店 + 网红拍照布景，普通游客容易觉得「哪个城市没有」。</li>
+          <li><b>只有一类人值得去</b>：非常喜欢拍照打卡、愿意为出片花时间的。</li>
+          <li><b>替代方案</b>：把这段时间给<b>山城巷</b>（本地人评价「比洪崖洞好逛 10000 倍」的百年老街）或<b>白象居</b>（多部影视取景，9 个机位可一镜到底打卡）。</li>
+          <li><b>交通提醒</b>：别信「网红直通车」，有笔记专门避坑；打车上去也可能堵在坡上。</li>
+        </ul>
+        <div class="xc-src">信源：<a href="https://www.xiaohongshu.com/explore/660f995d000000001a00cc77?xsec_token=YBCQB5eihVSSM3AQu3A6-izVY1Zi76B9OIPQvhPw1UjJE%3D" target="_blank" rel="noopener">重庆鹅岭二厂踩雷（2466 赞 / 701 评论）</a></div>
+      </article>
+
+      <article class="xhs-card xc-good">
+        <div class="xc-head"><div class="xc-badge">4</div><h4>两条「隐藏电梯」快速通道</h4></div>
+        <ul>
+          <li><b>洪崖洞 → 解放碑</b>：有隐藏电梯可走，<b>步行约 10 分钟</b>，全程不爬坡上坎。</li>
+          <li><b>解放碑 → 十八梯 → 山城步道</b>：全程约 <b>18 分钟</b>，中途乘隐藏电梯，没有爬坡。</li>
+          <li><b>方向很重要</b>：山城步道 → 十八梯 → 解放碑 是<b>全程下坡</b>；反过来走就是一路爬台阶。</li>
+          <li>这类路线小红书上是<b>一镜到底视频</b>，出发前搜「洪崖洞到解放碑快速通道」看一遍比看文字强。</li>
+        </ul>
+        <div class="xc-src">信源：<a href="https://www.xiaohongshu.com/explore/6aed977d000000002a0110f3?xsec_token=YBMKtGLuqjaAncWU3kS0NOeH0ZuDx-5CryuXDKxfLppTM%3D" target="_blank" rel="noopener">洪崖洞到解放碑步行10分钟快速通道（2510 赞）</a></div>
+      </article>
+
+      <article class="xhs-card xc-warn">
+        <div class="xc-head"><div class="xc-badge">5</div><h4>住宿：解放碑「大厦里的酒店」是高危区</h4></div>
+        <ul>
+          <li>检索「解放碑酒店避雷」几乎<b>清一色负面</b>，高频问题：<b>卫生差 / 隔音差 / 有蟑螂 / 烟味霉味 / 电梯多家酒店共用要等很久 / 到店无房</b>。</li>
+          <li>典型形态：<b>一栋大厦里塞十几家「酒店」</b>，评分 4.9、200 元/晚，实际房间与图片差距大（所谓「AB 房」）。</li>
+          <li>也有<b>沿街房噪音</b>问题——有笔记提到入住时被塞耳塞，凌晨 6 点被吵醒。</li>
+          <li><b>对策</b>：优先选<b>独立楼栋的品牌连锁</b>；下单前看<b>差评</b>里有没有「隔音/卫生/电梯」，而不是看好评；确认是<b>独栋</b>还是「XX 大厦 X 楼」。</li>
+        </ul>
+        <div class="xc-src">信源：小红书「解放碑酒店避雷」系列笔记（2026-04 至 2026-08，多篇 100+ 评论）</div>
+      </article>
+
+      <article class="xhs-card xc-good">
+        <div class="xc-head"><div class="xc-badge">6</div><h4>火锅怎么选：看「土著密度」</h4></div>
+        <ul>
+          <li><b>判断标准</b>：进店先听——<b>说重庆话的人多不多</b>。景区门口拉客的、菜单带图带英文的，基本可以走。</li>
+          <li><b>本地人常去的类型</b>：居民楼老火锅、手工炒料、锅底加高汤越煮越鲜。</li>
+          <li><b>点单</b>：九宫格 + 牛油锅底；毛肚、鸭肠、黄喉、酥肉、耗儿鱼；蘸碟只放香油 + 蒜泥 + 香菜，<b>别加麻酱</b>。</li>
+          <li><b>怕辣就说</b>：「少油少麻」本地店家都听得懂；微辣对外地人已经足够。</li>
+          <li><b>价格锚点</b>：社区店人均 60–90 元；景区店同菜品能贵一倍。</li>
+        </ul>
+        <div class="xc-src">信源：<a href="https://www.xiaohongshu.com/explore/6880a6c100000000120176f8?xsec_token=YBkQZe9eoWy_Kqh_uhkL9sL0HcXkU13RgE0jSEWCkXieM%3D" target="_blank" rel="noopener">重庆本地人私藏·饭张力爆棚的几家小店（1.9 万赞）</a></div>
+      </article>
+
+      <article class="xhs-card xc-good">
+        <div class="xc-head"><div class="xc-badge">7</div><h4>动线共识：每天一个主题，景点间 ≤30 分钟</h4></div>
+        <ul>
+          <li>高赞攻略的共同做法：<b>每天围绕一个主题</b>（魔幻地标 / 文艺江岸 / 人文市井），<b>景点间交通 ≤30 分钟</b>，拒绝无效奔波。</li>
+          <li>住宿三选：<b>解放碑</b>（市中心、交通最方便）、<b>观音桥</b>（民宿多、便宜，但离热门景点远）、<b>南滨路</b>（一线江景，但贵且无地铁直达）。</li>
+          <li>常见三日骨架（与本页基本一致）：Day1 解放碑/洪崖洞一线；Day2 山城步道—十八梯—李子坝；Day3 来福士—白象居—龙门浩—南滨路。</li>
+        </ul>
+        <div class="xc-src">信源：<a href="https://www.xiaohongshu.com/explore/6881e3af000000000d01828a?xsec_token=YBYMlBWaq4JFbWhIiymh9H1HmLENWSB_yG-LBNnBeem4k%3D" target="_blank" rel="noopener">重庆3天2夜懒人超全攻略·好走不废腿（3440 赞）</a> · <a href="https://www.xiaohongshu.com/explore/6aa8f5d200000000110373a5?xsec_token=YBuF4K-CwH-1Dc-KiJFnCUhTd-g2StF0ssK2swu0Ltoq0%3D" target="_blank" rel="noopener">三天两夜保姆级逛吃攻略（2996 赞）</a></div>
+      </article>
+
+    </div>
+
+    <div class="xhs-verdict">
+      <h3>据此对本页行程的 4 处修改建议</h3>
+      <ol>
+        <li><b>Day 1 洪崖洞段</b>：把「上 11 层 → 千厮门大桥」保留，但增加「过桥去大剧院站 4 号口拍天空之镜」作为加分项；亮灯按 18:30 起算，别提前干等。</li>
+        <li><b>Day 2 长江索道</b>：<b>出行前 2 天先买票</b>，当天 7:30 公众号取号；选南站（上新街）上车、单程，下来直接接北站片区。</li>
+        <li><b>Day 2 鹅岭二厂</b>：若不拍照，用<b>山城巷</b>替换；李子坝拍完轻轨穿楼即走，不要为二厂爬坡。</li>
+        <li><b>住宿</b>：避开「XX 大厦 X 楼」式酒店，选独立楼栋品牌连锁；订前专看差评中的隔音与卫生。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>重庆三日 · 山城立体为主，江景夜景为骨</strong></p>
+    <p>票价与放票规则以各景区官方公众号当日公告为准；周一闭馆安排请出行前再核一次。</p>
+  </div>
+</footer>
+</body>
+</html>
